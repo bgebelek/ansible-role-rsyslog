@@ -1,0 +1,7 @@
+{% for ruleset, snippets in rulesets.items() %}
+ruleset(name="{{ ruleset }}") {
+  {% for snippet in snippets %}
+  include(file="{{ rsyslog_target_snippets_path }}{{ snippet }}.conf")
+  {% endfor %}
+}
+{% endfor %}

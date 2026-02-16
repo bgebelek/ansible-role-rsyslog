@@ -1,0 +1,11 @@
+{% for input in inputs %}
+  {% if input | length == 1 %}
+input({{ name }}="{{ value }}")
+  {% else %}
+input(
+    {% for name, value in input.items() %}
+  {{ name }}="{{ value }}"
+    {% endfor %}
+)
+  {% endif %}
+{% endfor %}

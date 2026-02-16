@@ -1,0 +1,4 @@
+---
+
+rsyslog_target_snippets_path: /etc/rsyslog.d/snippets/
+rsyslog_target_config_path: /etc/rsyslog.d/

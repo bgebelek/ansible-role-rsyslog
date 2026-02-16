@@ -1,0 +1,28 @@
+---
+
+- name: Create a Directory for Rsyslog Configuration Snippet Files
+  ansible.builtin.file:
+    path: "{{ rsyslog_target_snippets_path }}"
+    mode: '644'
+    state: directory
+
+- name: Create Rsyslog Configuration Snippet Files
+  ansible.builtin.template:
+    dest: "{{ rsyslog_target_snippets_path }}{{ item }}.conf"
+    mode: '644'
+    src: "{{ rsyslog_controller_snippets_path }}{{ item }}.conf.j2"
+    lstrip_blocks: true
+  loop: "{{ rulesets.values() | flatten }}"
+  notify: 'Restart Rsyslog Service Unit'
+
+- name: Create Rsyslog Configuration File
+  ansible.builtin.template:
+    dest: "{{ rsyslog_target_config_path }}{{ rsyslog_config_file }}.conf"
+    mode: '644'
+    src: "{{ rsyslog_config_file }}.conf.j2"
+    lstrip_blocks: true
+  notify: 'Restart Rsyslog Service Unit'
+
+- name: Perform Rsyslog Configuration Check
+  ansible.builtin.command: rsyslogd -N 1 -f {{ rsyslog_target_config_path }}{{ rsyslog_config_file }}.conf
+  changed_when: false

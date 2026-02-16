@@ -1,0 +1,27 @@
+{% for template, definition in templates.items() %}
+  {% if definition.type == 'list' %}
+template(name="{{ template }}" type="{{ definition.type }}") {
+    {% for statement in definition.statements %}
+      {% if 'property' in statement %}
+  property(
+	{% for parameter, value in statement.property.items() %}
+    {{ parameter }}="{{ value }}"
+	{% endfor %}
+  )
+      {% elif 'constant' in statement %}
+  constant(
+	{% for parameter, value in statement.constant.items() %}
+    {{ parameter }}="{{ value }}"
+	{% endfor %}
+  )
+      {% endif %}
+    {% endfor %}
+}
+  {% else %}
+template(name="{{ template }}"
+    {% for parameter, value in definition.items() %}
+  {{ parameter }}="{{ value }}"
+    {% endfor %}
+)
+  {% endif %}
+{% endfor %}

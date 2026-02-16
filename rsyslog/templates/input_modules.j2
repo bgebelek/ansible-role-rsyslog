@@ -1,0 +1,11 @@
+{% for input_module, parameters in input_modules.items() %}
+  {% if parameters == None %}
+module(load="{{ input_module }}")
+  {% elif parameters != None %}
+module(load="{{ input_module }}"
+    {% for name, value in parameters.items() %}
+  {{ name }}="{{ value }}"
+    {% endfor %}
+)
+  {% endif %}
+{% endfor %}

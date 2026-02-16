@@ -1,0 +1,6 @@
+---
+
+- name: Restart Rsyslog Service Unit
+  ansible.builtin.systemd_service:
+    name: rsyslog.service
+    state: restarted
