@@ -1,5 +1,6 @@
-{% macro construct_action_object(parameters) %}
+{% macro construct_action_object(action_name, parameters) %}
 action(
+  name={{ action_name }}
   {% for name, value in parameters.items() %}
   {{ name }}="{{ value }}"
   {% endfor %}
