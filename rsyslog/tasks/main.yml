@@ -6,6 +6,14 @@
     mode: '644'
     state: directory
 
+- name: Create Rsyslog Lookup Table File
+  ansible.builtin.template:
+    dest: "{{ rsyslog_target_config_path }}{{ lookup_table.name }}.json"
+    mode: '644'
+    src: lookup_table.json.j2
+    lstrip_blocks: true
+  when: lookup_table is defined
+
 - name: Create Rsyslog Configuration Snippet Files
   ansible.builtin.template:
     dest: "{{ rsyslog_target_snippets_path }}{{ item }}.conf"
