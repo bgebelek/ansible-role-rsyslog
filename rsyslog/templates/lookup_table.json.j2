@@ -4,14 +4,34 @@
   "type" : "{{ lookup_table.type }}",
   "table" : [
 {% for key, value in lookup_table.table.items() %}
-  {% if lookup_table.type == 'regex' %}
-    {% for element in value %}
+  {% if loop.last %}
+    {% if lookup_table.type == 'regex' %}
+      {% for element in value %}
+        {% if loop.last %}      
+    {"regex" : "{{ element }}", "tag" : "{{ key }}"}
+        {% else %}
     {"regex" : "{{ element }}", "tag" : "{{ key }}"},
-    {% endfor %}
-  {% else %}
-    {% for element in value %}
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      {% for element in value %}
+        {% if loop.last %}      
+    {"index" : "{{ element }}", "value" : "{{ key }}"}
+        {% else %}
     {"index" : "{{ element }}", "value" : "{{ key }}"},
-    {% endfor %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% else %}
+    {% if lookup_table.type == 'regex' %}
+      {% for element in value %}
+    {"regex" : "{{ element }}", "tag" : "{{ key }}"},
+      {% endfor %}
+    {% else %}
+      {% for element in value %}
+    {"index" : "{{ element }}", "value" : "{{ key }}"},
+      {% endfor %}
+    {% endif %}
   {% endif %}
 {% endfor %}
   ]
