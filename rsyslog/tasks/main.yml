@@ -28,7 +28,7 @@
   ansible.builtin.template:
     dest: "{{ rsyslog_target_config_path }}{{ rsyslog_config_file }}.conf"
     mode: '644'
-    src: "{{ rsyslog_config_file }}.conf.j2"
+    src: pipeline.conf.j2
     lstrip_blocks: true
   notify: 'Restart Rsyslog Service Unit'
 
