@@ -1,4 +1,4 @@
-Role Name
+Rsyslog
 =========
 
 This role can be used to create and manage custom [Rsyslog Log or Message pipelines](https://docs.rsyslog.com/doc//concepts/log_pipeline/index.html).
