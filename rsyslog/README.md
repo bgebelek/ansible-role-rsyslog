@@ -1,12 +1,12 @@
 Rsyslog
-=========
+=======
 
-This role can be used to create and manage custom [Rsyslog Log or Message pipelines](https://docs.rsyslog.com/doc//concepts/log_pipeline/index.html).
+This role allows you to create and manage custom [Rsyslog Log or Message Pipelines](https://docs.rsyslog.com/doc//concepts/log_pipeline/index.html).
 
 Requirements
 ------------
 
-Rsyslog must be present on the managed nodes to which the tasks in this role will be executed against. Most Linux distributions have this software installed by default.
+Rsyslog must be installed on the managed nodes that the tasks in this role will be executed on. This software is typically included by default on most Linux distributions.
 
 Role Variables
 --------------
@@ -15,33 +15,33 @@ Role Variables
 
 | Variable | Description |
 |---|---|
-| `rsyslog_target_config_path` | Configurations created and managed by this role are located in the directory `/etc/rsyslog.d/` to [avoid interacting with the distribution's default configuration](https://docs.rsyslog.com/doc//getting_started/beginner_tutorials/03-default-config.html#safe-way-to-add-your-rules) `etc/rsyslog.conf`. Thus, this variable identifies the directory to be used by this role for configurations. |
-| `rsyslog_target_snippets_path` | Snippets are configuration files located in the directory `/etc/rsyslog.d/snippets/` that contain rule logic written in RainerScript and used by ruleset statements. |
+| `rsyslog_target_config_path` | Specifies the directory where configurations created and managed by this role are stored. Configurations are placed in `/etc/rsyslog.d/` to [avoid interacting with the distribution's default configuration](https://docs.rsyslog.com/doc//getting_started/beginner_tutorials/03-default-config.html#safe-way-to-add-your-rules) `/etc/rsyslog.conf`. |
+| `rsyslog_target_snippets_path` | Specifies the directory where snippet configuration files are stored on managed nodes. Snippets are located in `/etc/rsyslog.d/snippets/` and contain RainerScript rule logic used by ruleset objects. |
 
 `vars/main.yml`
 
 | Variable | Description |
 |---|---|
-| `rsyslog_controller_snippets_path` | This directory contains snippets written in Jinja that the control node uses for deployment to managed nodes. Snippets should be created in this directory to be referenced by Ansible project directories. |
+| `rsyslog_controller_snippets_path` | Specifies the directory on the control node that contains Jinja templates used for deploying snippets to managed nodes. Snippets should be created in this directory to be referenced by Ansible project directories. |
 
 Required Variables
 ------------------
 
-These variables can be set in `group_vars` and `host_vars` directories or inventory files depending upon the desired precedence.
+These variables can be configured in `group_vars`, `host_vars`, or inventory files depending on the desired precedence.
 
 | Variable | Description |
 |---|---|
-| `rsyslog_config_file` | The configuration file that will contain inputs, rulesets, actions, etc. This will be the file created in the directory `/etc/rsyslog.d`. |
-| `input_modules` | [Modules](https://docs.rsyslog.com/doc//configuration/modules/idx_input.html) that are referenced by `input()` objects. Parameters for input modules are supported. |
-| `templates` | All [template](https://docs.rsyslog.com/doc//configuration/templates.html) types are supported. These are used to control interaction with Syslog message properties. |
-| `actions` | Defines [action objects](https://docs.rsyslog.com/doc//configuration/actions.html) to be used by snippets in `templates/snippets`. |
+| `rsyslog_config_file` | Names the configuration file created in `/etc/rsyslog.d/`. This file contains inputs, rulesets, actions, and related configuration. |
+| `input_modules` | Defines [input modules](https://docs.rsyslog.com/doc//configuration/modules/idx_input.html) referenced by `input()` objects. Parameters for input modules are supported. |
+| `templates` | Defines [templates](https://docs.rsyslog.com/doc//configuration/templates.html) used to control interaction with Syslog message properties. All template types are supported. |
+| `actions` | Defines [action objects](https://docs.rsyslog.com/doc//configuration/actions.html) used by snippets in `templates/snippets`. |
 | `rulesets` | References snippets that contain the body of [ruleset objects](https://docs.rsyslog.com/doc/concepts/multi_ruleset.html#what-is-a-ruleset). |
-| `inputs` | Lists [input objects](https://docs.rsyslog.com/doc/configuration/input.html) with support for object parameters. |
+| `inputs` | Defines [input objects](https://docs.rsyslog.com/doc/configuration/input.html). Parameters for input objects are supported. |
 
 Optional Variables
 ------------------
 
-These variables are similar to required variables in placement but are not required to be assigned.
+These variables are similar to required variables in placement but are not mandatory.
 
 | Variable | Description |
 |---|---|
@@ -50,7 +50,7 @@ These variables are similar to required variables in placement but are not requi
 Dependencies
 ------------
 
-This role has no dependencies to other roles in Ansible Galaxy.
+This role has no dependencies on other roles in Ansible Galaxy.
 
 Example Playbook
 ----------------
@@ -132,4 +132,5 @@ GPL-3.0-only
 Author Information
 ------------------
 
-Please open issues in the remote repository https://github.com/bgebelek/ansible-role-rsyslog/issues for problems encountered while using this role.
+Please open issues in the remote repository https://github.com/bgebelek/ansible-role-rsyslog/issues for any problems encountered while using this role.
+
