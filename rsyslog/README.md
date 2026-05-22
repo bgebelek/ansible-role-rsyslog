@@ -110,18 +110,34 @@ actions:
     template: raw_message
 
 rulesets:
-  bifurcateEvents:
+  forwardEvents:
     - linux_servers_omfwd_actions
 
 inputs:
   - type: imudp
     port: 8080
     address: "*"
-    ruleset: bifurcateEvents
+    ruleset: forwardEvents
   - type: imtcp
     port: 8080
     address: "*"
-    ruleset: bifurcateEvents
+    ruleset: forwardEvents
+```
+
+Example Snippet
+-------
+
+```
+{% from 'actions.j2' import construct_action_object %}
+
+set $.match = lookup("ip_addr-to-action", $fromhost-ip);
+
+if ($.match == "a") then {
+  {{ construct_action_object( 'forward_datagrams_to_self', actions.forward_datagrams_to_self ) }}
+}
+else if ($.match == "b") then {
+  {{ construct_action_object( 'forward_segments_to_self', actions.forward_segments_to_self ) }}
+}
 ```
 
 License
