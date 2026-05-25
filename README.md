@@ -61,7 +61,7 @@ Example Playbook
 - name: Configure Rsyslog
   hosts: linux_servers
   roles:
-    - rsyslog
+    - bgebelek.rsyslog
 ```
 
 Example Variables
